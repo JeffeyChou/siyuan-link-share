@@ -1,0 +1,33 @@
+{
+  "name": "siyuan-link-share",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && node build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "start": "node server/index.mjs"
+  },
+  "dependencies": {
+    "markdown-it": "^14.1.1",
+    "sanitize-html": "^2.17.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "micromark": "4.0.3",
+    "micromark-util-decode-string": "2.0.1",
+    "prettier": "^3.10.2",
+    "siyuan": "1.2.9",
+    "typescript": "^5.9.3"
+  },
+  "description": "Share read-only SiYuan snapshots with browsers and Markdown clients on one self-hosted URL.",
+  "author": "JeffeyChou",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JeffeyChou/siyuan-link-share.git"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

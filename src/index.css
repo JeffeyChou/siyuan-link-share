@@ -1,0 +1,141 @@
+.ls-panel {
+  --border: var(--b3-theme-surface-lighter, #dedede);
+  --quiet: var(--b3-theme-on-surface, #737b79);
+  --accent: #167860;
+  padding: 0 22px 20px;
+  font-size: 14px;
+  color: var(--b3-theme-on-background);
+  max-height: 74vh;
+  overflow: auto;
+  box-sizing: border-box;
+}
+.ls-panel[aria-busy="true"] {
+  opacity: 0.6;
+  cursor: progress;
+}
+.ls-panel .ls-line,
+.ls-panel .ls-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 12px 0;
+}
+.ls-panel strong {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.ls-panel .ls-title {
+  font-size: 19px;
+  line-height: 1.4;
+}
+.ls-panel input,
+.ls-panel button,
+.ls-panel select {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 8px 12px;
+  font: inherit;
+  line-height: 1.35;
+  background: var(--b3-theme-background);
+  color: inherit;
+  box-sizing: border-box;
+}
+.ls-panel select {
+  width: 53%;
+}
+.ls-panel button,
+.ls-panel select {
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.ls-panel button:hover {
+  background: var(--b3-list-hover);
+}
+.ls-panel button.primary {
+  background: var(--accent);
+  color: white;
+  border-color: transparent;
+  font-weight: 500;
+}
+.ls-panel button.primary:hover {
+  background: #115e4b;
+}
+.ls-panel button.text,
+.ls-panel button.danger {
+  border: none;
+  color: var(--b3-theme-primary);
+  background: transparent;
+  padding: 5px 0;
+}
+.ls-panel button.danger {
+  color: var(--b3-theme-error);
+}
+.ls-panel button.text:hover,
+.ls-panel button.danger:hover {
+  text-decoration: underline;
+}
+.ls-panel input {
+  width: 100%;
+  min-width: 0;
+}
+.ls-panel .ls-link input {
+  font: 13px/1.45 monospace;
+  background: var(--b3-theme-surface);
+}
+.ls-panel p,
+.ls-panel small {
+  display: block;
+  color: var(--quiet);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 3px 0;
+}
+.ls-panel p {
+  margin-bottom: 16px;
+}
+.ls-panel .ls-agent {
+  font-size: 12px;
+  margin-top: -9px;
+}
+.ls-panel .ls-agent small {
+  font-size: 12px;
+}
+.ls-panel .ls-state {
+  background: var(--b3-theme-surface);
+  border-radius: 10px;
+  padding: 13px;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+.ls-panel .ls-footer,
+.ls-panel .ls-item {
+  border-top: 1px solid var(--border);
+  margin: 18px 0 0;
+  padding-top: 14px;
+}
+.ls-panel .ls-item > div {
+  flex: 1;
+  min-width: 0;
+}
+.ls-panel .ls-empty {
+  padding: 40px 0;
+  text-align: center;
+}
+@media (max-width: 480px) {
+  .ls-panel {
+    padding: 0 14px 16px;
+  }
+  .ls-panel .ls-line {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .ls-panel button,
+  .ls-panel select {
+    padding: 8px;
+  }
+  .ls-panel .ls-state > div,
+  .ls-panel .ls-item > div {
+    flex-basis: 100%;
+  }
+}

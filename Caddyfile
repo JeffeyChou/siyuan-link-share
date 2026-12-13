@@ -1,0 +1,19 @@
+{
+    admin off
+    persist_config off
+    auto_https off
+}
+
+:{$ENTRY_PORT} {
+    bind 127.0.0.1
+    handle /s/* {
+        reverse_proxy 127.0.0.1:6817 {
+            header_up -Cookie
+        }
+    }
+    handle {
+        reverse_proxy 127.0.0.1:{$SIYUAN_PORT} {
+            header_up X-Forwarded-Proto https
+        }
+    }
+}

@@ -1,0 +1,38 @@
+name: siyuan-link-share
+services:
+  reader:
+    build: .
+    image: siyuan-link-share:0.1.0
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    user: "${SHARE_UID:-1001}:${SHARE_GID:-1001}"
+    volumes:
+      - type: bind
+        source: ${SHARE_DIR:-../../workspace/data/storage/siyuan-link-share}
+        target: /shares
+        read_only: true
+        bind:
+          create_host_path: false
+    ports: ["127.0.0.1:6817:6817"]
+    mem_limit: 384m
+    pids_limit: 48
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:6817/s/_health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 5s
+  gateway:
+    profiles: [gateway]
+    image: caddy:2-alpine
+    network_mode: host
+    restart: unless-stopped
+    user: "1001:1001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro"]
+    environment:
+      ENTRY_PORT: ${ENTRY_PORT:-6818}
+      SIYUAN_PORT: ${SIYUAN_PORT:-6806}

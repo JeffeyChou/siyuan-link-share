@@ -1,0 +1,19 @@
+{
+  "name": "siyuan-link-share",
+  "version": "0.1.0",
+  "author": "JeffeyChou",
+  "url": "https://github.com/JeffeyChou/siyuan-link-share",
+  "minAppVersion": "3.8.8",
+  "backends": ["docker", "linux", "darwin", "windows"],
+  "frontends": ["browser-desktop", "browser-mobile"],
+  "disabledInPublish": true,
+  "displayName": { "default": "Link Share", "zh-CN": "链接分享" },
+  "description": {
+    "default": "Publish read-only snapshots to your own server. One link for browsers and Markdown clients.",
+    "zh-CN": "在自己的服务器分享只读快照，同一短链支持网页阅读与 Markdown 客户端。"
+  },
+  "readme": { "default": "README.md", "zh-CN": "README.zh-CN.md" },
+  "icon": "icon.png",
+  "preview": "preview.png",
+  "keywords": ["share", "markdown", "agent", "分享", "发布"]
+}
